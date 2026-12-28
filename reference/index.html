@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; connect-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23076659'/%3E%3Cpath d='M6 21l11-11 4 4L10 25zM15 23l8-8 3 3-8 8z' fill='%23bcf5de'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+  <title>销售与收款对账 · 澄屿零售</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳至报表</a>
+  <header>
+    <div class="container top">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <rect width="36" height="36" fill="#075c50" rx="10"/>
+          <path d="M6 23 20 9h7L13 23z" fill="#ebfff6"/>
+          <path d="m12 27 9-9h7l-9 9z" fill="#75e6bd"/>
+          <path d="m7 17 8-8h-5l-3 3z" fill="#75e6bd"/>
+        </svg>澄屿零售
+      </div>
+      <nav aria-label="报表导航">
+        <a href="#main" aria-current="page" id="nav-main">月度对账</a>
+        <a href="#stores" id="nav-stores">门店报表</a>
+      </nav>
+      <div class="tools"><span class="sample">模拟账套</span>
+        <button class="text" id="guide"><span data-icon="book"></span>口径说明</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="heading">
+      <div>
+        <h1>销售与收款对账</h1>
+        <p id="context" aria-live="polite">正在读取本地账目…</p>
+      </div>
+      <div class="filters">
+        <label class="field"><span data-icon="calendar"></span><select id="month" aria-label="报表月份"></select><span data-icon="down"></span></label>
+        <label class="field"><span data-icon="shop"></span><select id="store" aria-label="门店"></select><span data-icon="down"></span></label>
+        <button id="reset"><span data-icon="refresh"></span>重置</button>
+        <button id="export" class="primary"><span data-icon="download"></span>导出报表</button>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <div id="dashboard" hidden>
+      <section id="cards" aria-label="财务指标"></section>
+      <div class="middle">
+        <section class="panel bridge">
+          <div class="section-heading">
+            <div><h2>应收余额变动</h2>
+              <p>点击柱形查看关联单据</p>
+            </div>
+            <ul class="legend" aria-label="颜色图例"><li>余额</li><li>增加</li><li>减少</li></ul>
+          </div>
+          <div id="plot"></div>
+          <div class="formula" id="equation"></div>
+        </section>
+        <section class="panel anomalies">
+          <div class="section-heading">
+            <div><h2>对账提示 <span id="flagcount"></span></h2><p>核对跨月业务和未入账记录</p></div>
+          </div>
+          <div id="flags"></div>
+          <button id="show-all" class="text">查看当月入账明细<span data-icon="right"></span></button>
+        </section>
+      </div>
+      <section class="panel stores" id="stores">
+        <div class="section-heading">
+          <div><h2>门店报表</h2><p>选择门店聚焦数据，点击金额查单</p></div>
+          <span class="matched"><span data-icon="check"></span>账目已核平</span>
+        </div>
+        <div class="scroll" role="region" aria-label="按门店列示金额，选择金额可查单据" tabindex="0">
+          <table><caption>应收、销售及收付款明细，单位元</caption>
+            <thead id="table-head"></thead><tbody id="table-body"></tbody><tfoot id="table-foot"></tfoot>
+          </table>
+        </div>
+        <p class="footnote">净销售 = 确认销售 − 确认退款　 · 　净收款 = 实际到账 − 退款实付　 · 　负应收保留原值</p>
+      </section>
+    </div>
+    <footer>澄屿零售 · 月结复核工作台 <span>数据均为虚构，金额单位为人民币元</span></footer>
+  </main>
+  <dialog id="drawer" aria-labelledby="detail-title">
+    <div class="drawer-shell">
+      <div class="section-heading">
+        <div><div id="detail-context"></div><h2 id="detail-title"></h2></div>
+        <button class="close" aria-label="关闭明细" data-close><span data-icon="close"></span></button>
+      </div>
+      <div id="detail-summary"></div>
+      <div class="drawer-tools">
+        <label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="查找单据" placeholder="查订单号、退款号或流水号"></label>
+        <button id="download-detail"><span data-icon="download"></span>导出本项全部</button>
+      </div>
+      <p id="detail-count" aria-live="polite"></p>
+      <div id="detail-list"></div>
+    </div>
+  </dialog>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="section-heading">
+      <h2 id="rules-title">核算口径</h2>
+      <button class="close" aria-label="关闭说明" data-close><span data-icon="close"></span></button>
+    </div>
+    <h3>看确认日，也看资金日</h3>
+    <p>确认销售减去按确认日冲回的退款，得到净销售。按实际收付日统计到账减退款实付，得到净收款。退款确认和实际付款可以不在同一月份。</p>
+    <h3>追溯一笔差额</h3>
+    <p>期末应收 = 期初应收 + 净销售 − 净收款。图中正负号表示对应收的影响。选柱形，展开单据可查看原单完整时间线。期初和期末分别追溯月初前和截至月末的全部有效记录。折线是当前所选月内的逐日累计。</p>
+    <h3>重复与缺单如何处理</h3>
+    <p>先按退款编号保留通知号最小的一条，同号重发只展示一次有效金额。找不到原单的记录不入账。跨月到账、跨月退款在各自发生月入账。提示数字是对应事件条数。</p>
+    <h3>查看与导出</h3>
+    <p>报表按所选月份和门店导出，抽屉导出所选科目的全部记录，搜索仅影响屏幕列表。导出文件按整数分记账。2026 年 1 月期初余额为零。门店、金额和业务均为模拟数据。</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

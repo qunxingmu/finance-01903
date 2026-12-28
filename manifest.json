@@ -1,0 +1,159 @@
+{
+  "id": "#01903",
+  "title": "一笔跨月退款去哪了",
+  "family": "B1 Visual Coding",
+  "type": "数据看板",
+  "scenario": "财务报表",
+  "difficulty": "困难",
+  "language": "zh-CN",
+  "version": "1.1.0",
+  "task_count": 1,
+  "source": "Agent 新编模拟委托及合成数据",
+  "seed": 190302603,
+  "periods": [
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "unit": "CNY fen",
+  "distribute": [
+    "brief/",
+    "inputs/"
+  ],
+  "held_out": [
+    "reference/",
+    "rubric/"
+  ],
+  "entry": "reference/index.html",
+  "rights": "SOURCES.md",
+  "rubric": "rubric/README.md",
+  "checks": "rubric/evidence/verification.txt",
+  "hash_scope": "All listed files, excluding manifest.json itself",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3223,
+      "sha256": "36a508904f616893eeaa06765a47a61de7229e6ca260282aa548792039640f88"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 2364,
+      "sha256": "f3e58106d97eb8166dc300223b1db6c23e153606b7489f5e13a5af349ce77884"
+    },
+    {
+      "path": "brief/README.md",
+      "bytes": 4267,
+      "sha256": "f11f2fe4b3492e39337c13249cd5ff8f44278ff3ccec0449b1e05652e9ccb973"
+    },
+    {
+      "path": "inputs/README.md",
+      "bytes": 4223,
+      "sha256": "07f99702d418c36b67fb05e336f80a91d02a5027077d405ee2a2e966588d3a8d"
+    },
+    {
+      "path": "inputs/orders.csv",
+      "bytes": 2117,
+      "sha256": "a842572a62d770dda5e355e6ab26a12cabc4b93dbafe650430c4988019cc3699"
+    },
+    {
+      "path": "inputs/payments.csv",
+      "bytes": 4749,
+      "sha256": "c66b24f543492e79f63b7df39f13a1b0956cb6821a30a6ba0cb17166adcb0fb4"
+    },
+    {
+      "path": "inputs/refunds.csv",
+      "bytes": 1504,
+      "sha256": "dde1bf100636cb4615956c508f29fbbe4580c6af3ef0097fc8167d9e1f039fc3"
+    },
+    {
+      "path": "reference/app.css",
+      "bytes": 17822,
+      "sha256": "6b2fe1d9fac193fe176f6d5912026b5bb73065eb6c71e92c0d524aeec653c515"
+    },
+    {
+      "path": "reference/app.mjs",
+      "bytes": 14514,
+      "sha256": "9d29e7e0a945941a6bb6ed8975324ee6c32a22b0599dc09a16968b7957b7e4a9"
+    },
+    {
+      "path": "reference/index.html",
+      "bytes": 6490,
+      "sha256": "9fcbdfcbb4264fe35323113545c67ffa3d7f308924d04f2c6834519f8221dc7d"
+    },
+    {
+      "path": "reference/ledger.mjs",
+      "bytes": 7688,
+      "sha256": "9523a13ec21f9485d0a6e4e8d3eb6518aeb6f0acc5c245e15ca2df46714bb635"
+    },
+    {
+      "path": "rubric/README.md",
+      "bytes": 8115,
+      "sha256": "531128e7fd73a799c68138cd6a4c21cd03396c7465acf595960b391169d9c71f"
+    },
+    {
+      "path": "rubric/browser.cjs",
+      "bytes": 12138,
+      "sha256": "ecacbab6f34587aaf1b20df48f37bb4c1ace8eab814ac207ba72526e6d3e0834"
+    },
+    {
+      "path": "rubric/check.py",
+      "bytes": 9670,
+      "sha256": "0baa21e42cf7f915c32a75dbcb38b65d46144277ab1fa499d283d61afc57feb9"
+    },
+    {
+      "path": "rubric/evidence/details.csv",
+      "bytes": 181,
+      "sha256": "1918909cd1b04f5e004b5d652cc3695acb79bbb2ad2eac9dc4eea7801b2d3099"
+    },
+    {
+      "path": "rubric/evidence/filtered.png",
+      "bytes": 219552,
+      "sha256": "83541b115b248fe15752c6b193458da23e2ae05058c68d71126a27ba2c19cdd8"
+    },
+    {
+      "path": "rubric/evidence/narrow.png",
+      "bytes": 270896,
+      "sha256": "fea5848ad7459b0ab4c99879277bfb824aa46dd103db62452f9fe2966cf07a01"
+    },
+    {
+      "path": "rubric/evidence/overview.png",
+      "bytes": 268954,
+      "sha256": "34ffd7d342a9461bc1b49f13918138d63b33aa941fc88b43ae1428e8419d619a"
+    },
+    {
+      "path": "rubric/evidence/report.csv",
+      "bytes": 248,
+      "sha256": "f6d22b245a319aa1178fdaf60f615e9d2af95f12d67116d7ae6da97bd455c522"
+    },
+    {
+      "path": "rubric/evidence/trace.png",
+      "bytes": 235733,
+      "sha256": "a38f12260b5164db1144e2a189b925a91067f2b9e9b549785fd32d2be8c3e095"
+    },
+    {
+      "path": "rubric/evidence/verification.txt",
+      "bytes": 1309,
+      "sha256": "9898bb6e19cb2130c9fbefe483d31de2581b7c7a2a6fd3f63c9d7842bc71e0e5"
+    },
+    {
+      "path": "rubric/expected.csv",
+      "bytes": 1379,
+      "sha256": "426cd4caf276e7ac804abb5612f4a5aba4642ee7389bc13ca5cf1323d3ec5331"
+    },
+    {
+      "path": "rubric/generate.py",
+      "bytes": 3285,
+      "sha256": "5fcfb129628d7a32421f59b9a4d1178bb4c3b565c505fcc5aaab529dfd8ea352"
+    },
+    {
+      "path": "rubric/integrity.py",
+      "bytes": 1279,
+      "sha256": "5c5f1a12064fe747db51e2f0aed7fbd9e1e71e083c14a5c34743b451d9c8f1a6"
+    },
+    {
+      "path": "rubric/uniqueness.md",
+      "bytes": 1601,
+      "sha256": "18423574f179bdb46e298485c6823b322fc62074cb2681484e15d53514bb0dca"
+    }
+  ]
+}

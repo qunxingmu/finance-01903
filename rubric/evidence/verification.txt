@@ -1,0 +1,19 @@
+$ python3 --version
+Python 3.12.13
+$ python3 rubric/check.py --inputs inputs
+PASS independent ledger | inputs=201 rows | 15 balances | 195 detail checks
+$ python3 rubric/check.py --inputs inputs --actual rubric/evidence/report.csv --details rubric/evidence/details.csv --month 2026-03 --scope S01 --segment cross_refunds
+PASS independent ledger | inputs=201 rows | 15 balances | 195 detail checks
+PASS report | 2026-03 S01 | rows=1 | differences=0
+PASS details | 2026-03 S01 cross_refunds | rows=1 | differences=0
+$ node rubric/browser.cjs ../evidence
+Python 3.12.13 | Chrome 159.0.8154.113 | Node v24.16.0
+PASS navigation | keyboard, chronology, search, blank month, negative, reset, 8 widths
+PASS layout | mobile=320,360,390 | 5 cards x 9 labels | right-aligned | sticky column=768 | 6 keyboard drills
+PASS 2026-01 | scopes=5 | reports=5 | details=65 | differences=0
+PASS 2026-02 | scopes=5 | reports=5 | details=65 | differences=0
+PASS 2026-03 | scopes=5 | reports=5 | details=65 | differences=0
+Expected rejection (exit 1) | FAIL 2026-03 S01 S01 closing_fen expected=16000 actual=16001
+PASS source +1 fen | ALL closing=1855420 | S01 closing=16001 received=26000
+PASS retry injection | S01 closing_fen=16000 duplicates=2 | conflicting refund blocked
+PASS browser | reports=15 | details=195 | page errors=0

@@ -1,0 +1,2 @@
+﻿month,scope,store_id,opening_fen,sales_fen,refunds_fen,net_sales_fen,received_fen,paid_fen,net_cash_fen,change_fen,closing_fen,duplicates,orphans,late_in,cross_refunds
+2026-03,S01,S01,12000,30000,2000,28000,26000,2000,24000,4000,16000,1,1,1,1

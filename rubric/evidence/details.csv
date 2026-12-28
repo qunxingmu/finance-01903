@@ -1,0 +1,2 @@
+﻿month,scope,segment,source_id,store_id,order_id,refund_id,date,type,amount_fen,contribution_fen
+2026-03,S01,cross_refunds,N-0001,S01,O-1002,R-1001,2026-03-03,refund,2000,-2000
